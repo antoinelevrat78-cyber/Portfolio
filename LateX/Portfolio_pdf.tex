@@ -109,12 +109,12 @@
   \end{myex}
 }
 
-\newcommand{\projectfigure}[2]{%
+\newcommand{\projectfigure}[3][5.8cm]{%
   \vspace{3pt}
   \begin{center}
-    \includegraphics[width=0.92\linewidth,height=5.8cm,keepaspectratio]{#1}\par
+    \includegraphics[width=0.92\linewidth,height=#1,keepaspectratio]{#2}\par
     \captionsetup{font=footnotesize,skip=2pt}
-    \captionof*{figure}{#2}
+    \captionof*{figure}{#3}
   \end{center}
 }
 
@@ -150,12 +150,7 @@
   pour des problèmes physiques complexes.
 \end{myex}
 
-\vspace{0.7cm}
-\textbf{Mon approche}\par
-Je conçois, optimise et vérifie des méthodes numériques, de la formulation
-mathématique jusqu'à l'analyse des performances. Mes projets couvrent les
-équations aux dérivées partielles, les méthodes éléments finis et volumes finis,
-l'optimisation, la réduction de modèles et le calcul haute performance.
+
 
 \vspace{0.8cm}
 \textbf{Domaines d'intérêt}\par
@@ -238,8 +233,7 @@ Analyse de performance et visualisation scientifique.
 Simuler l'évolution transitoire de la concentration d'espèces dans des milieux
 multiphysiques couplés, en maîtrisant les difficultés de convergence des
 solveurs et le coût des calculs.
-\equationline{\partial_t c+\nabla\cdot(c\mathbf{v})-\nabla\cdot(D\nabla c)=s
-\quad\text{(bilan de transport générique)}}
+\equationline{\partial_t c +\lambda c -\nabla\cdot(D\nabla c)=s}
 \subsection*{Méthode}
 \begin{compactitems}
   \item Développement d'une approche hybride FEM/FVM pour le transport et la
@@ -270,9 +264,11 @@ Python, FEniCS, FEM, FVM, ParaView, Salomé.
 \subsection*{Objectif}
 Déterminer une distribution de chauffage qui rapproche la température calculée
 d'une température cible, tout en respectant les contraintes physiques du modèle.
-\equationline{\min_{u\in U_{\rm ad}} J(u),\quad
-J(u)=\frac12\int_\Omega (y-y_d)^2\,dx+\frac{\alpha}{2}\int_\Omega u^2\,dx,
-\quad-\Delta y=u,\quad y|_{\partial\Omega}=0}
+\equationline{\begin{gathered}
+\min_{u\in U_{\rm ad}} J(u),\\
+J(u)=\frac12\int_\Omega (y-y_d)^2\,dx+\frac{\alpha}{2}\int_\Omega u^2\,dx,\\
+\partial_t y-\Delta y+\mathbf{v}\cdot\nabla y=u
+\end{gathered}}
 \subsection*{Méthode}
 \begin{compactitems}
   \item Formulation de l'optimisation par état adjoint et gradient projeté avec
@@ -295,7 +291,7 @@ Python, FEniCS, MPI, Matplotlib, ParaView.
   \item Accélération maximale en passage à l'échelle forte d'environ 1,45 sur
   deux processus MPI.
 \end{compactitems}
-\projectfigure{../Project_1/Pictures/fig_1_constrained_3d_heat_distribution_plot.png}
+\projectfigure[4.8cm]{../Project_1/Pictures/fig_1_constrained_3d_heat_distribution_plot.png}
 {Distribution thermique 3D calculée sous contraintes sur le contrôle.}
 \endgroup
 
@@ -391,7 +387,7 @@ de Delaunay avec 5\,000 points, tout en préservant les traits importants.
 \clearpage
 \begingroup
 \small
-\projecthead{Projet 06 / 13}{Optimisation sous contraintes PDE -- notes de cours du Master}
+\projecthead{Projet 06 / 13}{Optimisation sous contraintes PDE}
 \projectmeta{Co-auteur avec le professeur Grégoire Allaire, École Polytechnique}
 {Août 2026}
 \subsection*{Objectif}
