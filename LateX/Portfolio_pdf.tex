@@ -1,0 +1,628 @@
+\documentclass[12pt,a4paper]{article}
+
+% Packages utiles
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{ragged2e}
+\usepackage{hyperref} 
+\usepackage{cite}
+\usepackage{float}
+\usepackage[ruled,vlined]{algorithm2e}
+
+\geometry{margin=2.5cm}
+
+\usepackage{xcolor}
+\definecolor{myblue}{RGB}{40,60,120}
+\definecolor{mygray}{RGB}{90,90,90}
+\definecolor{myred}{RGB}{180,30,50}
+\hypersetup{colorlinks=true,linkcolor=myblue,urlcolor=myblue,citecolor=myblue}
+
+\newtcolorbox{myex}{
+  colback=white,
+  colframe=black,
+  boxrule=0pt,
+  borderline west={0.6pt}{0pt}{black},
+  left=6pt,
+  right=0pt,
+  top=4pt,
+  bottom=4pt
+  }
+
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{myblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{myred}}{\thesubsection}{1em}{}
+
+\lstdefinestyle{mystyle}{
+  backgroundcolor=\color{gray!10},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{myblue}\bfseries,
+  commentstyle=\color{mygray}\itshape,
+  stringstyle=\color{myred},
+  frame=single,
+  rulecolor=\color{mygray!50},
+  numbers=left,
+  numberstyle=\tiny\color{mygray},
+  breaklines=true,
+  captionpos=b
+}
+\lstset{style=mystyle}
+\usepackage[labelfont=bf]{caption}
+
+% \medskip nouveau paragraphe
+% \noindent pas d'alinéa
+% \newline saut de ligne
+
+% ---------- En-tête & pied de page ----------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textit{Antoine Levrat | Portfolio ingénieur R\&D}}
+\rhead{Modélisation et simulation}
+\cfoot{\thepage}
+
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\titlespacing*{\section}{0pt}{0pt}{6pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\newenvironment{compactitems}{
+  \begin{itemize}
+  \setlength{\itemsep}{2pt}
+  \setlength{\parskip}{0pt}
+  \setlength{\topsep}{2pt}
+}{\end{itemize}}
+
+\newcommand{\projecthead}[2]{%
+  \section*{#1}%
+  {\large\bfseries #2\par}%
+  \smallskip
+  {\color{myred}\rule{\linewidth}{0.8pt}}\par
+}
+
+\newcommand{\projectmeta}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.70\linewidth}
+    \textit{\textcolor{mygray}{#1}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.27\linewidth}
+    \raggedleft\textit{\textcolor{mygray}{#2}}
+  \end{minipage}\par\smallskip
+}
+
+\newcommand{\equationline}[1]{%
+  \begin{myex}
+    \textbf{Équation}\par\smallskip
+    \centering $#1$
+  \end{myex}
+}
+
+\newcommand{\projectfigure}[2]{%
+  \vspace{3pt}
+  \begin{center}
+    \includegraphics[width=0.92\linewidth,height=5.8cm,keepaspectratio]{#1}\par
+    \captionsetup{font=footnotesize,skip=2pt}
+    \captionof*{figure}{#2}
+  \end{center}
+}
+
+\begin{document}
+
+\pagenumbering{Roman}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{1.4cm}
+
+{\color{myblue}\rule{\linewidth}{2pt}}
+
+\vspace{1.2cm}
+\noindent
+\begin{minipage}[c]{0.70\linewidth}
+  {\Huge\bfseries Antoine LEVRAT\par}
+  \vspace{0.35cm}
+  {\Large\color{myred}Ingénieur R\&D en modélisation et simulation numérique\par}
+  \vspace{0.8cm}
+  {\large Portfolio professionnel \textbar\ 2026\par}
+  \vspace{0.25cm}
+  {\large\color{mygray}Disponible immédiatement\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\linewidth}
+  \centering
+  \includegraphics[height=3.2cm,keepaspectratio]{../assets/Antoine_LEVRAT_Headshot.jpeg}
+\end{minipage}
+
+\vspace{1.3cm}
+\begin{myex}
+  \large
+  Mathématiques appliquées, calcul scientifique et développement de solveurs
+  pour des problèmes physiques complexes.
+\end{myex}
+
+\vspace{0.7cm}
+\textbf{Mon approche}\par
+Je conçois, optimise et vérifie des méthodes numériques, de la formulation
+mathématique jusqu'à l'analyse des performances. Mes projets couvrent les
+équations aux dérivées partielles, les méthodes éléments finis et volumes finis,
+l'optimisation, la réduction de modèles et le calcul haute performance.
+
+\vspace{0.8cm}
+\textbf{Domaines d'intérêt}\par
+\begin{compactitems}
+  \item Modélisation multiphysique et résolution d'EDP
+  \item Conception de solveurs robustes et validation numérique
+  \item Optimisation de la précision, du temps de calcul et de la mémoire
+\end{compactitems}
+
+\vfill
+\noindent
+\begin{minipage}[c]{0.70\linewidth}
+  \textbf{Contact}\par
+  \href{mailto:antoinelevrat78@gmail.com}{antoinelevrat78@gmail.com}
+  \quad\textbar\quad
+  \href{https://www.linkedin.com/in/antoine-levrat-151843265}{LinkedIn}
+  \quad\textbar\quad
+  \href{https://github.com/antoinelevrat78-cyber}{GitHub}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{../assets/Logo_Université_Paris-Saclay.png}
+\end{minipage}
+
+\vspace{0.6cm}
+{\color{myblue}\rule{\linewidth}{1pt}}
+\end{titlepage}
+\pagenumbering{arabic}
+
+\section*{Profil et compétences}
+\begin{myex}
+Diplômé d'un Master 2 en Mathématiques appliquées
+(Analyse, Modélisation, Simulation) de l'Université Paris-Saclay, je développe
+des outils de simulation numérique en Python et C++ pour traiter des problèmes
+de mécanique, de transfert et de dynamique des fluides. Je recherche un poste
+d'ingénieur R\&D où mettre en pratique la rigueur mathématique et le souci de
+la performance logicielle.
+\end{myex}
+
+\subsection*{Expérience R\&D}
+\textbf{Framatome \textbar\ Ingénieur stagiaire en thermomécanique}
+\hfill \textit{Avril -- septembre 2026}
+\begin{compactitems}
+  \item Modélisation du transport d'espèces dans des milieux couplés par des
+  approches éléments finis (FEM) et volumes finis (FVM).
+  \item Amélioration des performances par intégration d'ordre élevé,
+  raffinement local du maillage et pas de temps adaptatif.
+  \item Travail sur la stabilité et la convergence des solveurs, puis
+  vérification des modèles numériques.
+\end{compactitems}
+
+\subsection*{Compétences techniques}
+\textbf{Programmation :} C++, Python, C, MATLAB \par
+\textbf{Simulation :} FEniCS, FreeFem++, Gmsh, Salomé, ParaView, VIZIR4 \par
+\textbf{Calcul et développement :} MPI, CUDA, PyTorch, Git, LaTeX \par
+\textbf{CAO :} SolidWorks, Fusion 360 \par
+\textbf{Méthodes :} éléments finis, volumes finis, éléments de frontière,
+méthodes spectrales et des moments, optimisation sous contraintes PDE,
+homogénéisation, décomposition de domaine, réduction de modèles.
+
+\subsection*{Compétences transversales}
+Formulation variationnelle et analyse mathématique \textbar\
+Conception d'expériences numériques \textbar\
+Vérification et étude de convergence \textbar\
+Analyse de performance et visualisation scientifique.
+
+\vfill
+\begin{center}
+  \textcolor{mygray}{13 études de cas \textbar\ Projets académiques,
+  personnels et expérience industrielle}
+\end{center}
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 01 / 13}{Transport couplé de concentration en milieux thermo-mécaniques}
+\projectmeta{Stage R\&D, Framatome \textbar\ Multiphysique et calcul scientifique}
+{Avril -- septembre 2026}
+\subsection*{Objectif}
+Simuler l'évolution transitoire de la concentration d'espèces dans des milieux
+multiphysiques couplés, en maîtrisant les difficultés de convergence des
+solveurs et le coût des calculs.
+\equationline{\partial_t c+\nabla\cdot(c\mathbf{v})-\nabla\cdot(D\nabla c)=s
+\quad\text{(bilan de transport générique)}}
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Développement d'une approche hybride FEM/FVM pour le transport et la
+  continuité aux interfaces entre milieux hétérogènes.
+  \item Accélération par intégration d'ordre élevé, raffinement local du
+  maillage, pas de temps adaptatifs, stabilisation et préconditionnement.
+  \item Vérification par tests unitaires, études de convergence et comparaison
+  avec des solutions analytiques.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, FEniCS, FEM, FVM, ParaView, Salomé.
+\subsection*{Résultats}
+\begin{compactitems}
+  \item Réduction du temps de calcul en préservant la précision spatiale et
+  temporelle sur des géométries complexes.
+  \item Résolution des divergences observées sur des cas couplés raides et
+  bonne concordance avec les mesures expérimentales.
+\end{compactitems}
+\projectfigure{../Project_0/Pictures/fig_1_ai_generated_solid_solid_radionuclide_diffusion_simulation.jpg}
+{Illustration générée par IA d'un transport diffusif en milieux couplés ; données du projet confidentielles.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 02 / 13}{Optimisation de la distribution thermique}
+\projectmeta{Projet personnel \textbar\ Optimisation sous contraintes PDE}{Février 2026}
+\subsection*{Objectif}
+Déterminer une distribution de chauffage qui rapproche la température calculée
+d'une température cible, tout en respectant les contraintes physiques du modèle.
+\equationline{\min_{u\in U_{\rm ad}} J(u),\quad
+J(u)=\frac12\int_\Omega (y-y_d)^2\,dx+\frac{\alpha}{2}\int_\Omega u^2\,dx,
+\quad-\Delta y=u,\quad y|_{\partial\Omega}=0}
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Formulation de l'optimisation par état adjoint et gradient projeté avec
+  recherche de pas d'Armijo.
+  \item Accélération par pas de Barzilai--Borwein et résolution de difficultés
+  d'interpolation dans FEniCS.
+  \item Extension aux modèles d'advection-diffusion et de chaleur instationnaire
+  avec Euler rétrograde.
+  \item Études de raffinement de maillage, de passage à l'échelle MPI et
+  visualisation de champs 3D et instationnaires.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, FEniCS, MPI, Matplotlib, ParaView.
+\subsection*{Résultats}
+\begin{compactitems}
+  \item Passage d'environ 800 à moins de 5 itérations d'Armijo ; temps de calcul
+  réduit de 28,55 s à 0,43 s sur un maillage \(32\times32\).
+  \item Erreur \(L^2\) réduite de \(1{,}02\times10^{-2}\) à
+  \(4{,}04\times10^{-5}\) entre les maillages \(32\times32\) et \(512\times512\).
+  \item Accélération maximale en passage à l'échelle forte d'environ 1,45 sur
+  deux processus MPI.
+\end{compactitems}
+\projectfigure{../Project_1/Pictures/fig_1_constrained_3d_heat_distribution_plot.png}
+{Distribution thermique 3D calculée sous contraintes sur le contrôle.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 03 / 13}{Solveur parallèle haute performance pour EDP et FEM}
+\projectmeta{Projet académique en équipe}{2025}
+\subsection*{Objectif}
+Accélérer la résolution de problèmes 2D et 3D en distribuant calculs et mémoire
+sur plusieurs processeurs et grappes de calcul.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Solveurs aux différences finies parallèles : Jacobi et Gauss--Seidel
+  rouge-noir.
+  \item Communications MPI non bloquantes et grilles contiguës pour recouvrir
+  les échanges par du calcul.
+  \item Outils de maillage FEM 2D/3D et décomposition de domaine ; mesures de
+  passage à l'échelle sur poste local et sur la grappe Cholesky.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+C++, MPI (OpenMPI/MPICH), grappe HPC Cholesky, différences finies, FEM.
+\subsection*{Résultats}
+\begin{compactitems}
+  \item Efficacité supérieure à 70\,\% en passage à l'échelle faible sur
+  8 cœurs Cholesky ; gain supérieur à 20\,\% par rapport au calcul local.
+  \item Gauss--Seidel rouge-noir atteint une tolérance de \(10^{-5}\) avec
+  37\,\% d'itérations en moins que Jacobi.
+\end{compactitems}
+\projectfigure{../Project_3/Pictures/fig_5_fem_2d_mesh_domain_decomposition.png}
+{Décomposition de Domaine FEM 2D pour le calcul parallèle sur 4 processus MPI.}
+
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 04 / 13}{PINN étendues pour la dynamique des fluides}
+\projectmeta{Projet personnel \textbar\ Réseaux de neurones et assimilation de données}
+{Mai 2026}
+\subsection*{Objectif}
+Reconstruire vitesse et pression à travers une interface de Brinkman avec un
+saut de perméabilité de neuf ordres de grandeur, là où un PINN standard échoue.
+\equationline{-\nabla p+\mu_e\Delta\mathbf{u}-\frac{\mu}{K}\mathbf{u}=0,
+\qquad \nabla\cdot\mathbf{u}=0}
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Construction d'une référence éléments finis FEniCS \(128\times128\)
+  pour l'écoulement stationnaire de Brinkman.
+  \item Comparaison de PINN 1D et 2D et entraînement sur GPU ; combinaison
+  d'Adam et L-BFGS, normalisation de la pression et pondération dynamique des
+  pertes.
+  \item Mise en place de sous-réseaux XPINN couplés par des contraintes de
+  continuité à l'interface.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, FEniCS, PyTorch, CUDA.
+\subsection*{Résultats}
+Reconstruction stable des champs de vitesse et de pression malgré les
+difficultés de convergence du PINN standard.
+\projectfigure{../Project_2/Pictures/fig_3_xpinn_final_velocity_pressure_fields.png}
+{Champs de vitesse et de pression reconstruits par le modèle XPINN.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 05 / 13}{Maillage de Delaunay adaptatif et compression d'images}
+\projectmeta{Projet académique \textbar\ Calcul scientifique (MS14)}
+{Mars -- avril 2026}
+\subsection*{Objectif}
+Développer une triangulation de Delaunay 2D efficace, puis l'utiliser pour
+compresser des images en niveaux de gris tout en préservant les détails et
+zones de fort contraste.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Métriques de qualité \(Q_1,Q_2\) et remplacement de la recherche naïve
+  des voisins en \(O(N^2)\) par une table de hachage de complexité quasi linéaire.
+  \item Comparaison de clés de hachage sur des géométries jusqu'à 355\,000
+  triangles ; collisions moyennes ramenées à environ 1,94.
+  \item Triangulation par cavités de Bowyer--Watson et localisation par aire
+  signée, puis raffinement adaptatif piloté par l'erreur PSNR.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+C, VIZIR4, tables de hachage, triangulation de Delaunay.
+\subsection*{Résultats}
+PSNR d'environ 28 dB avec 1\,000 points, supérieur à une insertion aléatoire
+de Delaunay avec 5\,000 points, tout en préservant les traits importants.
+\projectfigure{../Project_4/Project_1/Pictures/fig_5_adaptive_psnr_delaunay_compression_1000_points.jpg}
+{Compression adaptative : les sommets se concentrent sur les détails de l'image.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 06 / 13}{Optimisation sous contraintes PDE -- notes de cours du Master}
+\projectmeta{Co-auteur avec le professeur Grégoire Allaire, École Polytechnique}
+{Août 2026}
+\subsection*{Objectif}
+Transformer les notes manuscrites d'un cours de Master 2 en une référence
+numérique rigoureuse, claire et prête à être diffusée.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Transcription et formalisation de 77 pages sur l'analyse convexe, le
+  calcul des variations, les états adjoints et les algorithmes d'optimisation
+  (gradient projeté, Newton, Uzawa).
+  \item Mise en forme de démonstrations et formulations variationnelles pour
+  des EDP elliptiques, paraboliques et hyperboliques, le contrôle optimal et
+  l'assimilation de données.
+  \item Relectures itératives et révisions techniques avec le professeur
+  Grégoire Allaire ; publication sur HAL (hal-05719433).
+\end{compactitems}
+\subsection*{Outils et logiciels}
+LaTeX, BibTeX, composition mathématique, HAL Open Science.
+\subsection*{Résultats}
+Publication en accès ouvert d'un support de 77 pages destiné aux étudiants de
+Master 2 de l'Institut Polytechnique de Paris et de Sorbonne Université.
+
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 07 / 13}{Réduction de modèles POD-Galerkin pour EDP paramétrées}
+\projectmeta{Projet académique en équipe}{2026}
+\subsection*{Objectif}
+Accélérer la résolution d'EDP dépendantes de paramètres par construction d'un
+espace réduit et évaluer la fidélité des solutions reconstruites.
+\equationline{u(\mu,\cdot)\approx\sum_{j=1}^{N}a_j(\mu)\,\phi_j(\cdot)}
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Génération hors ligne de solutions haute fidélité (« snapshots ») et
+  extraction de modes par Décomposition Orthogonale Propre (POD).
+  \item Solveur TPFA pour la diffusion 2D et projection de Galerkin pour
+  reconstruire rapidement des solutions à de nouveaux paramètres.
+  \item Étude de la largeur de Kolmogorov pour un transport non linéaire ;
+  comparaison avec FEM 1D/2D et validation d'un estimateur d'erreur a posteriori.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, NumPy, SciPy, TPFA, FEM, POD-Galerkin, LaTeX, Matplotlib.
+\subsection*{Résultats}
+\begin{compactitems}
+  \item Modèle TPFA 2D réduit à 10 modes, avec RIC inférieur à
+  \(2\times10^{-15}\) et erreur comparable au modèle haute fidélité.
+  \item Convergence spatiale d'ordre 2 et borne d'erreur a posteriori robuste
+  au raffinement du maillage.
+\end{compactitems}
+\projectfigure{../Project_4/Project_9/Pictures/fig_0_RBM_solution.png}
+{Exemple de champ calculé par le modèle réduit POD-Galerkin.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 08 / 13}{Solveur de Helmholtz 2D par éléments de frontière}
+\projectmeta{Projet académique en équipe \textbar\ Diffraction d'ondes}{Automne 2025}
+\subsection*{Objectif}
+Résoudre efficacement la diffraction d'une onde en réduisant les coûts mémoire
+et calcul des systèmes denses de la méthode des éléments de frontière.
+\equationline{\Delta u^s+k^2u^s=0\ \text{dans }\Omega^+,\qquad
+u^s=-u^{\mathrm{inc}}\ \text{sur }\Gamma}
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Assemblage de Galerkin, quadrature de Gauss--Legendre et traitement
+  semi-analytique des singularités de la fonction de Green.
+  \item Comparaison SVD et approximation croisée adaptative (ACA) ; choix de
+  l'ACA partielle et de GMRES.
+  \item Arbres spatiaux, partitionnement équilibré et critère d'admissibilité
+  pour accélérer assemblage et résolution.
+  \item Extension du disque à des géométries carrées, elliptiques et non
+  convexes ; visualisation jusqu'à 20\,000 triangles.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, NumPy, SciPy, Matplotlib, VIZIR4 (INRIA).
+\subsection*{Résultats}
+À \(N=1\,600\), mémoire ramenée à 12,43\,\% de la représentation dense ;
+assemblage matriciel accéléré de plus de 10 fois, avec précision conservée
+par rapport aux solutions analytiques.
+\projectfigure{../Project_4/Project_3/Pictures/fig_1_2d_wave_diffraction_square_geometry.png}
+{Champ d'onde diffracté autour de géométries d'obstacles 2D.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 09 / 13}{Homogénéisation périodique par éléments finis}
+\projectmeta{Projet académique}{2025}
+\subsection*{Objectif}
+Implémenter un solveur éléments finis 2D pour des EDP à coefficients
+périodiques oscillants et comparer l'échelle microscopique au modèle
+homogénéisé macroscopique.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Développement d'un solveur P1 prenant en charge les conditions aux
+  limites de Dirichlet, Neumann et périodiques au moyen de matrices de projection.
+  \item Vérification sur solutions analytiques et calcul des correcteurs de
+  cellule pour construire le tenseur de diffusion effectif.
+  \item Comparaison des solutions oscillantes \(u_\varepsilon\) et
+  homogénéisées \(u_0\) en normes \(L^2\) et \(H^1\), pour plusieurs
+  valeurs de \(\varepsilon\).
+\end{compactitems}
+\subsection*{Outils et logiciels}
+MATLAB, méthode des éléments finis.
+\subsection*{Résultats}
+Coefficient effectif numérique \(A_{\mathrm{eff},11}\approx1{,}7765\),
+proche de la valeur théorique \(\sqrt{3}\approx1{,}7321\), et confirmation
+de la convergence asymptotique lorsque \(\varepsilon\) tend vers zéro.
+\projectfigure{../Project_4/Project_4/Pictures/fig_1_3d_periodic_fem_solution.png}
+{Solution éléments finis 3D utilisée pour vérifier l'homogénéisation périodique.}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 10 / 13}{Énergie démagnétisante et simulation iLLG}
+\projectmeta{Projet personnel de recherche indépendante}{Été 2025}
+\subsection*{Objectif}
+Calculer l'énergie démagnétisante de matériaux ferromagnétiques et développer
+un solveur pour la dynamique inertielle ultrarapide de l'aimantation.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Implémentation de la méthode d'Arrar et Boulmezaoud : harmoniques
+  sphériques 4D, polynômes de Chebyshev itératifs et quadrature de Gauss--Legendre.
+  \item Validation sur la sphère unité, puis schéma semi-implicite 1D aux
+  différences finies pour l'équation inertielle de Landau--Lifshitz--Gilbert
+  avec conditions de Neumann.
+  \item Étude de stabilité, sensibilité à la discrétisation et conservation
+  de la norme d'aimantation.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, NumPy, SciPy, Matplotlib.
+\subsection*{Résultats}
+\begin{compactitems}
+  \item Énergie en accord à six décimales avec la référence publiée
+  (\(0{,}0769663\) contre \(0{,}07696625\)).
+  \item Prototype iLLG fonctionnel et limites de stabilité des schémas
+  identifiées.
+\end{compactitems}
+
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 11 / 13}{Approximation de la diffraction par optique géométrique}
+\projectmeta{Projet académique en équipe}{2026}
+\subsection*{Objectif}
+Approcher la diffraction 2D à haute fréquence autour d'un obstacle convexe et
+valider la précision avec une référence éléments finis d'ordre élevé.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Lancer de rayons pour calculer les réflexions, résoudre l'équation
+  eikonale de la phase \(S\) et l'équation de transport de l'amplitude \(a_0\).
+  \item Solveur de référence FreeFem++ avec couche parfaitement adaptée et
+  éléments P4 pour limiter la pollution numérique.
+  \item Couplage Python/FreeFem++ via pyff et visualisation des champs,
+  rayons et erreurs dans ParaView.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+Python, pyff, FreeFem++, ParaView.
+\subsection*{Résultats}
+\begin{compactitems}
+  \item Erreur relative \(L^2\) ramenée de 5,17\,\% à 3,98\,\% entre
+  \(k=10\) et \(k=20\), cohérente avec l'ordre théorique \(O(k^{-1})\).
+  \item Caractérisation des limites de l'optique géométrique en zone d'ombre
+  et de la pollution FEM à grand nombre d'onde.
+\end{compactitems}
+\projectfigure{../Project_4/Project_6/Pictures/fig_2_geometrical_optics_wave_solution_k10.png}
+{Champ diffracté approché par optique géométrique pour \(k=10\).}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 12 / 13}{Preuve et visualisation du théorème de Sard}
+\projectmeta{Projet académique en équipe \textbar\ Licence 3 Mathématiques}
+{Printemps 2025}
+\subsection*{Objectif}
+Étudier et illustrer le théorème de Sard : l'ensemble des valeurs critiques
+d'une fonction suffisamment régulière est de mesure de Lebesgue nulle.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Construction d'une démonstration par récurrence sur la dimension et
+  étude des sous-ensembles de points critiques.
+  \item Mobilisation du théorème de Taylor avec reste intégral, de Fubini, du
+  théorème des fonctions implicites et du théorème d'inversion locale.
+  \item Étude de cas de base et visualisation 2D/3D d'exemples, dont
+  \(f(x)=(x^2,x+1)\) et \(g(x)=\sin(x)/x\).
+  \item Rédaction d'un rapport de 8 pages sous la supervision du professeur
+  Luc Robbiano.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+LaTeX, GeoGebra, calcul différentiel, théorie de la mesure.
+\subsection*{Résultats}
+Démonstration rigoureuse et illustrations d'exemples où des ensembles de
+valeurs critiques de mesure nulle peuvent comporter une infinité de points.
+\projectfigure{../Project_4/Project_7/Pictures/fig_1_3d_curve_zero_measure_plane.png}
+{Exemple géométrique illustrant une image de mesure nulle dans \(\mathbb{R}^3\).}
+\endgroup
+
+\clearpage
+\begingroup
+\small
+\projecthead{Projet 13 / 13}{Méthode hyperbolique des moments (HyQMOM)}
+\projectmeta{Synthèse bibliographique académique \textbar\ Mathématiques appliquées}
+{Janvier 2026}
+\subsection*{Objectif}
+Rendre accessibles les travaux de Fox et Laurent (2022) sur les fermetures de
+moments d'ordre arbitraire pour les équations cinétiques unidimensionnelles.
+\subsection*{Méthode}
+\begin{compactitems}
+  \item Présentation de HyQMOM et comparaison des fermetures d'ordre
+  \(2n+1\) avec les approches limitées aux ordres inférieurs.
+  \item Explication des changements de variables sur les moments centrés et
+  normalisés, et de l'invariance par translation et changement d'échelle.
+  \item Synthèse de la factorisation du polynôme caractéristique et de la
+  démonstration d'hyperbolicité fondée sur les racines de polynômes orthogonaux.
+  \item Documentation de l'algorithme de fermeture direct par Chebyshev inverse
+  à partir des moments bruts.
+\end{compactitems}
+\subsection*{Outils et logiciels}
+LaTeX, analyse mathématique, polynômes orthogonaux.
+\subsection*{Résultats}
+Production d'une synthèse structurée de la théorie HyQMOM et de son algorithme
+direct de fermeture pour des modèles cinétiques d'ordre arbitraire.
+\projectfigure{../Project_4/Project_8/Pictures/fig_1_hyqmom_closure_algorithm.png}
+{Schéma de l'algorithme de fermeture directe des moments HyQMOM.}
+\endgroup
+
+\end{document}
