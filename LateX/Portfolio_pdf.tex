@@ -391,12 +391,12 @@ de Delaunay avec 5\,000 points, tout en préservant les traits importants.
 \subsection*{Objectif}
 Accélérer la résolution d'EDP dépendantes de paramètres par construction d'un
 espace réduit et évaluer la fidélité des solutions reconstruites.
-\equationline{u(\mu,\cdot)\approx\sum_{j=1}^{N}a_j(\mu)\,\phi_j(\cdot)}
+\equationline{-\nabla \cdot \bigl(K(x, y)\,\nabla u(x, y)\bigr) = f(x, y)}
 \subsection*{Méthode}
 \begin{compactitems}
   \item Génération hors ligne de solutions haute fidélité (« snapshots ») et
   extraction de modes par Décomposition Orthogonale Propre (POD).
-  \item Solveur TPFA pour la diffusion 2D et projection de Galerkin pour
+  \item Solveur TPFA (volumes finis) pour la diffusion 2D et projection de Galerkin pour
   reconstruire rapidement des solutions à de nouveaux paramètres.
   \item Étude de la largeur de Kolmogorov pour un transport non linéaire ;
   comparaison avec FEM 1D/2D et validation d'un estimateur d'erreur a posteriori.
